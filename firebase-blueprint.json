@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "User Account",
+      "description": "Authenticated player account header tracking character slot ownership.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_:-]+$" },
+        "email": { "type": "string", "maxLength": 320 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "activeSlotId": { "type": "string", "enum": ["slot_1", "slot_2", "slot_3", "slot_4"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "CharacterSlot": {
+      "title": "Character Slot",
+      "description": "Player character save slot (up to 4 slots: slot_1..slot_4 per UID).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_:-]+$" },
+        "slotId": { "type": "string", "enum": ["slot_1", "slot_2", "slot_3", "slot_4"] },
+        "characterClass": { "type": "string", "enum": ["knight", "elf", "mage"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "level": { "type": "number" },
+        "exp": { "type": "number" },
+        "monstersSlain": { "type": "number" },
+        "bossesSlain": { "type": "number" },
+        "manaHits": { "type": "number" },
+        "highestDamage": { "type": "number" },
+        "gold": { "type": "number" },
+        "hpPotions": { "type": "number" },
+        "expPotions": { "type": "number" },
+        "divineElixirs": { "type": "number" },
+        "warpScrolls": { "type": "number" },
+        "transformScrolls": { "type": "number" },
+        "manaShards": { "type": "number" },
+        "ancientKeys": { "type": "number" },
+        "magicScrolls": { "type": "number" },
+        "beastTrophies": { "type": "number" },
+        "bossCores": { "type": "number" },
+        "crystalSeals": { "type": "number" },
+        "upgradeStonesNormal": { "type": "number" },
+        "upgradeStonesHigh": { "type": "number" },
+        "upgradeStonesSuper": { "type": "number" },
+        "miningGloves": { "type": "number" },
+        "miningGloveDurability": { "type": "number" },
+        "setCounts": { "type": "object" },
+        "starterSets": { "type": "number" },
+        "kings1Sets": { "type": "number" },
+        "kings2Sets": { "type": "number" },
+        "pieceCounts": { "type": "object" },
+        "gearUpgradeLevels": { "type": "object" },
+        "equippedSet": { "type": "string", "enum": ["lv1", "lv10", "lv20", "lv30", "lv40", "lv50"] },
+        "equippedGear": { "type": "object" },
+        "armorEquipped": { "type": "boolean" },
+        "weaponMode": { "type": "string", "enum": ["sword", "bow", "orb"] },
+        "isTransformed": { "type": "boolean" },
+        "transformRemainingSec": { "type": "number" },
+        "characterNameLocked": { "type": "boolean" },
+        "claimedLevelRewards": { "type": "array" },
+        "learnedSkills": { "type": "array" },
+        "preferences": { "type": "object" },
+        "lastMapId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_:-]+$" },
+        "lastPosX": { "type": "number" },
+        "lastPosY": { "type": "number" },
+        "lastPosZ": { "type": "number" },
+        "lastYaw": { "type": "number" },
+        "playerHp": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "slotId",
+        "characterClass",
+        "displayName",
+        "level",
+        "exp",
+        "gold",
+        "weaponMode",
+        "equippedSet",
+        "learnedSkills",
+        "lastMapId",
+        "playerHp",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlayerSave": {
+      "title": "Legacy Player Save",
+      "description": "Legacy single-character player save migrated automatically into slot_1.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_:-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "level": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "level", "updatedAt"]
+    },
+    "WorldMap": {
+      "title": "World Map Definition",
+      "description": "Shared 3D zone configuration synced across clients.",
+      "type": "object",
+      "properties": {
+        "mapId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_:-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "biome": { "type": "string", "enum": ["village", "heaven_forest", "demon_cave", "ghost_wasteland", "pharaoh_temple"] },
+        "version": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mapId", "name", "biome", "version", "updatedBy", "updatedAt"]
+    },
+    "CharacterNameLock": {
+      "title": "Character Name Lock",
+      "description": "Global unique character name reservation keyed by lowercase UTF-8 hex nameKey.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_:-]+$" },
+        "slotId": { "type": "string", "enum": ["slot_1", "slot_2", "slot_3", "slot_4"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "normalizedName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "slotId", "displayName", "normalizedName", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "Admin Record",
+      "description": "Authorized game administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 320 }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Authenticated user account metadata."
+    },
+    "/users/{userId}/characters/{slotId}": {
+      "schema": { "$ref": "#/entities/CharacterSlot" },
+      "description": "Up to 4 character slots per UID (slot_1, slot_2, slot_3, slot_4)."
+    },
+    "/characterNames/{nameKey}": {
+      "schema": { "$ref": "#/entities/CharacterNameLock" },
+      "description": "Global unique character name registry preventing duplicate character names across all accounts."
+    },
+    "/playerSaves/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerSave" },
+      "description": "Legacy player save collection maintained for backward migration."
+    },
+    "/worldMaps/{mapId}": {
+      "schema": { "$ref": "#/entities/WorldMap" },
+      "description": "Publicly readable world map definitions writable only by admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator role registry."
+    }
+  }
+}

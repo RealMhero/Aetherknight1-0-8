@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "worldMaps": {
+      "$mapId": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'lifeslow34@gmail.com' || auth.token.email == 'aomhaha502022@gmail.com' || auth.token.email == 'ghostm.slowlife@gmail.com' || auth.token.email == 'ghostm.slowlife3@gmail.com' || auth.token.email == 'ghostm.slowlife4@gmail.com' || auth.token.email == 'ghostm.slowlife5@gmail.com' || auth.token.email == 'sova2519@gmail.com' || auth.token.email == 'superit.ch1998@gmail.com' || root.child('admins').child(auth.uid).exists())",
+        ".validate": "newData.hasChildren(['mapId', 'name', 'biome', 'version', 'playableRadius', 'terrainSize', 'playerSpawn', 'bossSpawn', 'shrineCenter', 'castlePos', 'updatedBy', 'updatedAt']) && newData.child('mapId').val() == $mapId"
+      }
+    },
+    "users": {
+      "$userId": {
+        ".read": "auth != null && (auth.uid == $userId || (auth.token.email_verified == true && root.child('admins').child(auth.uid).exists()))",
+        ".write": "auth != null && (auth.uid == $userId || (auth.token.email_verified == true && root.child('admins').child(auth.uid).exists()))",
+        "characters": {
+          "$slotId": {
+            ".read": "auth != null && ($slotId == 'slot_1' || $slotId == 'slot_2' || $slotId == 'slot_3' || $slotId == 'slot_4') && (auth.uid == $userId || (auth.token.email_verified == true && root.child('admins').child(auth.uid).exists()))",
+            ".write": "auth != null && ($slotId == 'slot_1' || $slotId == 'slot_2' || $slotId == 'slot_3' || $slotId == 'slot_4') && (auth.uid == $userId || (auth.token.email_verified == true && root.child('admins').child(auth.uid).exists()))",
+            ".validate": "!newData.exists() || (newData.hasChildren(['userId', 'slotId', 'characterClass', 'displayName', 'level', 'updatedAt']) && newData.child('userId').val() == $userId && newData.child('slotId').val() == $slotId && (newData.child('characterClass').val() == 'knight' || newData.child('characterClass').val() == 'elf' || newData.child('characterClass').val() == 'mage') && newData.child('level').isNumber() && newData.child('level').val() >= 1 && newData.child('level').val() <= 60)"
+          }
+        }
+      }
+    },
+    "characterNames": {
+      "$nameKey": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('ownerUid').val() == auth.uid) || (data.exists() && data.child('ownerUid').val() == auth.uid))",
+        ".validate": "!newData.exists() || (newData.hasChildren(['ownerUid', 'slotId', 'displayName', 'normalizedName']) && newData.child('ownerUid').val() == auth.uid)"
+      }
+    },
+    "playerSaves": {
+      "$userId": {
+        ".read": "auth != null && (auth.uid == $userId || (auth.token.email_verified == true && (auth.token.email == 'lifeslow34@gmail.com' || auth.token.email == 'aomhaha502022@gmail.com' || auth.token.email == 'ghostm.slowlife@gmail.com' || auth.token.email == 'ghostm.slowlife3@gmail.com' || auth.token.email == 'ghostm.slowlife4@gmail.com' || auth.token.email == 'ghostm.slowlife5@gmail.com' || auth.token.email == 'sova2519@gmail.com' || auth.token.email == 'superit.ch1998@gmail.com' || root.child('admins').child(auth.uid).exists())))",
+        ".write": "auth != null && (auth.uid == $userId || (auth.token.email_verified == true && (auth.token.email == 'lifeslow34@gmail.com' || auth.token.email == 'aomhaha502022@gmail.com' || auth.token.email == 'ghostm.slowlife@gmail.com' || auth.token.email == 'ghostm.slowlife3@gmail.com' || auth.token.email == 'ghostm.slowlife4@gmail.com' || auth.token.email == 'ghostm.slowlife5@gmail.com' || auth.token.email == 'sova2519@gmail.com' || auth.token.email == 'superit.ch1998@gmail.com' || root.child('admins').child(auth.uid).exists())))",
+        ".validate": "!newData.exists() || (newData.hasChildren(['userId', 'displayName', 'level', 'exp', 'gold', 'pieceCounts', 'equippedGear', 'isTransformed', 'preferences', 'lastMapId', 'updatedAt']) && newData.child('userId').val() == $userId && newData.child('level').isNumber() && newData.child('level').val() >= 1 && newData.child('level').val() <= 60)"
+      }
+    },
+    "admins": {
+      "$userId": {
+        ".read": "auth != null && auth.uid == $userId",
+        ".write": false
+      }
+    }
+  }
+}
